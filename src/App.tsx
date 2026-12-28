@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { menu } from "./menu";
-import { discount } from "./discount";
-import { points } from "./points";
 import { notice } from "./notice";
 
 const icons = { coffee: "☕", bread: "🥐", latte: "🥤" };
@@ -11,9 +9,7 @@ export default function App() {
   const [cart, setCart] = useState<Record<string, number>>({});
   const [result, setResult] = useState("");
   const items = menu.filter(item => cart[item.name] > 0);
-  const subtotal = items.reduce((sum, item) => sum + item.price * cart[item.name], 0);
-  const saved = discount(subtotal);
-  const total = subtotal - saved;
+  const total = items.reduce((sum, item) => sum + item.price * cart[item.name], 0);
 
   function change(name: string, delta: number) {
     setCart(prev => ({ ...prev, [name]: Math.max(0, (prev[name] ?? 0) + delta) }));
@@ -27,10 +23,15 @@ export default function App() {
 
   return (
     <>
-      <header><b>✳ Morning Club</b><span>연습용 키오스크</span></header>
+      <header>
+        {/* 미션 2 · 카페 간판 */}
+        <b>✳ Morning Club</b>
+        <span>연습용 키오스크</span>
+      </header>
       <main>
         <section>
           <small>ALL DAY CAFÉ</small>
+          {/* 미션 2 · 메뉴 제목 */}
           <h1>오늘의 메뉴</h1>
           <p id="notice">{notice}</p>
           <div id="menu">
@@ -59,9 +60,6 @@ export default function App() {
             ))}
           </div>
           <div aria-live="polite">
-            <p>상품 금액 <b id="subtotal">{won(subtotal)}</b></p>
-            <p>할인 <b id="discount">{won(saved ? -saved : 0)}</b></p>
-            <p>적립 예정 <b id="points">{points(total).toLocaleString("ko-KR")}P</b></p>
             <h2>결제 금액 <span id="total">{won(total)}</span></h2>
           </div>
           <button id="order" disabled={!items.length}
