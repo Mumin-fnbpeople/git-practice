@@ -26,7 +26,7 @@ export default function App() {
       <header>
         {/* 미션 2 · 카페 간판 */}
         <b>✳ Morning Club</b>
-        <span>연습용 키오스크</span>
+        <span>외식인 키오스크</span>
       </header>
       <main>
         <section>
