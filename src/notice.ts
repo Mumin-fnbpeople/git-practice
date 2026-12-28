@@ -1,2 +1,2 @@
 // 두 번째 라운드에서는 모두 아래 한 줄을 고칩니다.
-export const notice = "영업 10–18시 | 추천 미정";
+export const notice = "영업 12–18시 | 추천 미정";
