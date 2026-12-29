@@ -9,4 +9,5 @@ export const menu: MenuItem[] = [
   { name: "아메리카노", price: 3000, art: "coffee" },
   { name: "소금빵", price: 3500, art: "bread" },
   { name: "베이글", price: 5500, art: "bread" },
+  { name: "라떼", price: 4500, art: "latte" },
 ];
